@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Value at Stake — Zaya &amp; GR | ECG</title>
+<style>
+  :root{
+    --ink:#0c1c27; --ink2:#0f2531; --card:#122b36; --card2:#0e2530;
+    --line:#23414c; --teal:#1C6E7E; --teal-l:#3f93a3;
+    --amber:#DDA23A; --amber-d:#B97F22; --ice:#e2ecef; --mut:#9cb0b7; --white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ice); min-height:100vh;
+    background:
+      radial-gradient(1200px 700px at 28% 26%, #16323f 0%, rgba(22,50,63,0) 60%),
+      radial-gradient(900px 600px at 85% 80%, #123140 0%, rgba(18,49,64,0) 55%),
+      #0a1822;
+    padding:32px 28px 48px;
+  }
+  .wrap{max-width:1180px;margin:0 auto}
+  .kicker{color:var(--amber);font-weight:700;letter-spacing:2.5px;font-size:12px;text-transform:uppercase}
+  h1{font-family:Georgia,"Times New Roman",serif;color:#fff;font-size:30px;font-weight:700;margin:8px 0 4px;line-height:1.12}
+  h1 em{color:var(--amber);font-style:normal}
+  .sub{color:var(--mut);font-size:14px;margin-bottom:22px}
+  .topstats{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px;margin-bottom:22px}
+  .stat{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:14px;padding:18px 22px;position:relative;overflow:hidden}
+  .stat .lab{color:var(--mut);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+  .stat .big{font-family:Georgia,serif;font-weight:700;color:#fff;line-height:1;margin-top:8px}
+  .stat.hero .big{font-size:46px}
+  .stat.hero .big .cur{color:var(--amber)}
+  .stat .big.small{font-size:30px}
+  .stat .note{color:var(--mut);font-size:12px;margin-top:6px}
+  .glow{position:absolute;width:240px;height:240px;right:-60px;top:-70px;border-radius:50%;
+    background:radial-gradient(circle,rgba(221,162,58,.18),rgba(221,162,58,0) 70%);pointer-events:none}
+  .grid{display:grid;grid-template-columns:380px 1fr;gap:20px}
+  .panel{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .panel h2{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:14px}
+  .field{margin-bottom:15px}
+  .field .row{display:flex;justify-content:space-between;align-items:baseline}
+  .field label{font-size:13.5px;color:var(--ice)}
+  .field .val{font-family:Georgia,serif;font-weight:700;color:#fff;font-size:16px}
+  .field .prov{font-size:10.5px;color:var(--mut);font-style:italic;margin-top:1px}
+  input[type=range]{-webkit-appearance:none;width:100%;height:4px;border-radius:3px;background:#21404b;margin-top:9px;outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--amber);cursor:pointer;border:2px solid #0c1c27;box-shadow:0 0 0 1px var(--amber)}
+  input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--amber);cursor:pointer;border:2px solid #0c1c27}
+  .chartwrap{position:relative}
+  .chartwrap h2{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:4px}
+  .chartwrap .cap{color:var(--mut);font-size:12px;margin-bottom:6px}
+  svg{width:100%;height:auto;display:block}
+  .legend{display:flex;gap:20px;margin:4px 0 0 8px;font-size:12.5px}
+  .legend span{display:inline-flex;align-items:center;gap:7px;color:var(--ice)}
+  .swatch{width:18px;height:3px;border-radius:2px;display:inline-block}
+  .evidence{background:#16323f;border-radius:10px;padding:12px 15px;margin-top:16px;font-size:12px;color:var(--ice);display:flex;gap:10px;align-items:flex-start}
+  .evidence b{color:#fff}
+  .bolt{color:var(--amber);font-size:16px;line-height:1.1}
+  .foot{color:var(--mut);font-size:11px;font-style:italic;margin-top:18px;line-height:1.5;border-top:1px solid var(--line);padding-top:14px}
+  .foot a{color:var(--teal-l);text-decoration:none}
+  .optrow{display:flex;align-items:center;gap:8px;margin-top:4px}
+  .optrow input[type=number]{background:#0c1c27;border:1px solid var(--line);color:#fff;border-radius:6px;padding:5px 8px;width:90px;font-size:13px}
+  .pill{display:inline-block;background:#16323f;color:var(--amber);font-size:10.5px;font-weight:700;letter-spacing:1px;padding:3px 9px;border-radius:20px;text-transform:uppercase}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}.topstats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Value at Stake &nbsp;·&nbsp; Zaya &amp; GR &nbsp;·&nbsp; ECG</div>
+  <h1>The cost of slow first contact, <em>in EGP, every year</em></h1>
+  <div class="sub">Illustrative model, conservative by design. Drag any input to fit Zaya &amp; GR's own figures. Nothing here is a forecast.</div>
+
+  <div class="topstats">
+    <div class="stat hero"><div class="glow"></div>
+      <div class="lab">Value at stake</div>
+      <div class="big"><span class="cur">EGP</span> <span id="o_vas">120M</span></div>
+      <div class="note">revenue a year within reach from faster first contact</div>
+    </div>
+    <div class="stat">
+      <div class="lab">Profit at stake</div>
+      <div class="big small">EGP <span id="o_profit">24M</span></div>
+      <div class="note"><span id="o_margin">20</span>% margin, per year</div>
+    </div>
+    <div class="stat">
+      <div class="lab">Sales recovered</div>
+      <div class="big small">+<span id="o_sales">24</span></div>
+      <div class="note">unit sales a year (<span id="o_base">90</span> &rarr; <span id="o_up">114</span>)</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>Your inputs</h2>
+
+      <div class="field">
+        <div class="row"><label>Monthly enquiries</label><span class="val" id="v_enq">250</span></div>
+        <input type="range" id="enq" min="50" max="1000" step="10" value="250">
+        <div class="prov">client-confirm, no public benchmark</div>
+      </div>
+
+      <div class="field">
+        <div class="row"><label>Avg unit price</label><span class="val">EGP <span id="v_price">5.0</span>M</span></div>
+        <input type="range" id="price" min="1" max="20" step="0.5" value="5">
+        <div class="prov">illustrative, set to your real average</div>
+      </div>
+
+      <div class="field">
+        <div class="row"><label>Baseline conversion</label><span class="val" id="v_base">3.0%</span></div>
+        <input type="range" id="base" min="1" max="6" step="0.1" value="3">
+        <div class="prov">real-estate consensus 2&ndash;5%</div>
+      </div>
+
+      <div class="field">
+        <div class="row"><label>With sub-5-min reply</label><span class="val" id="v_up">3.8%</span></div>
+        <input type="range" id="up" min="3" max="8" step="0.1" value="3.8">
+        <div class="prov">modelled, a fraction of the documented effect</div>
+      </div>
+
+      <div class="field">
+        <div class="row"><label>Developer margin</label><span class="val" id="v_marg">20%</span></div>
+        <input type="range" id="marg" min="5" max="40" step="1" value="20">
+        <div class="prov">your figure, for the profit view</div>
+      </div>
+
+      <div class="field" style="margin-bottom:4px">
+        <div class="row"><label>ECG annual cost <span style="color:var(--mut);font-size:11px">(optional)</span></label></div>
+        <div class="optrow">
+          <span style="color:var(--mut);font-size:13px">EGP</span>
+          <input type="number" id="cost" min="0" step="0.5" placeholder="—"> <span style="color:var(--mut);font-size:13px">M</span>
+          <span id="payback" class="pill" style="display:none"></span>
+        </div>
+        <div class="prov">illustrative only, no price is assumed in the model</div>
+      </div>
+    </div>
+
+    <div class="chartwrap panel">
+      <h2>The gap compounds, every month you wait</h2>
+      <div class="cap">Cumulative profit captured over 24 months, with ECG versus without. Illustrative shape, driven by your inputs.</div>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--amber)"></i> With ECG</span>
+        <span><i class="swatch" style="background:#7d949c"></i> Without it</span>
+        <span><i class="swatch" style="background:rgba(221,162,58,.35);height:10px;border-radius:2px"></i> the gap</span>
+      </div>
+      <svg id="chart" viewBox="0 0 720 360" preserveAspectRatio="xMidYMid meet"></svg>
+
+      <div class="evidence">
+        <span class="bolt">&#9889;</span>
+        <div><b>5 vs 30-minute reply = 21&times; to qualify, 100&times; to reach</b> (MIT/Oldroyd); 7&times; within the first hour (HBR). We model only a small fraction of that as a conversion uplift, never the full multiplier.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    Illustrative model, not a forecast or a guarantee. Every input is editable and should be set to Zaya &amp; GR's own figures. The conversion uplift is modelled as a conservative fraction of documented speed-to-lead effects, not a claim of 21&times; more sales. No ECG price is assumed; the optional cost field is yours to enter. &nbsp;Sources: HBR (2011); MIT/InsideSales Lead Response Management Study (Oldroyd, 2007); McKinsey, The Economic Potential of Generative AI (2023); MIT NANDA, State of AI in Business (2025).
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var ids=["enq","price","base","up","marg"];
+  function fmtM(egp){ // egp in absolute EGP -> "Xm" / "X.Xbn"
+    var m=egp/1e6;
+    if(m>=1000){ return (m/1000).toFixed(m/1000>=10?0:1)+"bn"; }
+    if(m>=100){ return Math.round(m)+"M"; }
+    if(m>=10){ return (Math.round(m*10)/10)+"M"; }
+    return (Math.round(m*10)/10)+"M";
+  }
+  function calc(){
+    var enq=+$("enq").value, price=+$("price").value, base=+$("base").value, up=+$("up").value, marg=+$("marg").value;
+    // keep uplifted >= baseline
+    if(up<base){ up=base; $("up").value=base; }
+    $("v_enq").textContent=enq;
+    $("v_price").textContent=price.toFixed(1);
+    $("v_base").textContent=base.toFixed(1)+"%";
+    $("v_up").textContent=up.toFixed(1)+"%";
+    $("v_marg").textContent=marg+"%";
+
+    var annual=enq*12;
+    var unit=price*1e6;
+    var baseSales=annual*base/100;
+    var upSales=annual*up/100;
+    var incr=upSales-baseSales;
+    var vas=incr*unit;                 // revenue at stake / yr
+    var profit=vas*marg/100;           // profit at stake / yr
+
+    $("o_vas").textContent=fmtM(vas);
+    $("o_profit").textContent=fmtM(profit);
+    $("o_margin").textContent=marg;
+    $("o_sales").textContent=Math.round(incr);
+    $("o_base").textContent=Math.round(baseSales);
+    $("o_up").textContent=Math.round(upSales);
+
+    // optional payback
+    var costM=parseFloat($("cost").value);
+    var pb=$("payback");
+    if(costM>0){
+      var cost=costM*1e6;
+      var x=profit/cost;
+      pb.style.display="inline-block";
+      pb.textContent = x>=1 ? (x>=10?Math.round(x):x.toFixed(1))+"\u00D7 profit vs cost" : Math.round(12*cost/profit)+" mo to pay back";
+    } else { pb.style.display="none"; }
+
+    drawChart(baseSales,incr,unit,marg);
+  }
+
+  function drawChart(baseSales,incr,unit,marg){
+    var M=24;
+    var baseMonthlyProfit=(baseSales*unit*marg/100)/12;
+    var incrMonthlyProfit=(incr*unit*marg/100)/12;
+    var withArr=[], withoutArr=[], cw=0, co=0;
+    for(var m=1;m<=M;m++){
+      var ramp=Math.min(m/6,1);            // ECG phases in over ~6 months
+      cw+=baseMonthlyProfit + incrMonthlyProfit*ramp;
+      co+=baseMonthlyProfit;
+      withArr.push(cw); withoutArr.push(co);
+    }
+    var maxV=withArr[M-1]||1;
+    var W=720,H=360, padL=58,padR=24,padT=18,padB=42;
+    var pw=W-padL-padR, ph=H-padT-padB;
+    function X(i){return padL + pw*(i/(M-1));}
+    function Y(v){return padT + ph*(1 - v/maxV);}
+
+    var ns="http://www.w3.org/2000/svg";
+    var svg=$("chart"); svg.innerHTML="";
+    function el(t,a){var e=document.createElementNS(ns,t);for(var k in a)e.setAttribute(k,a[k]);return e;}
+
+    // gridlines + y labels (profit EGP)
+    for(var g=0;g<=4;g++){
+      var yv=maxV*g/4, y=Y(yv);
+      svg.appendChild(el("line",{x1:padL,y1:y,x2:W-padR,y2:y,stroke:"#1d3a44","stroke-width":1}));
+      var lab=el("text",{x:padL-8,y:y+4,"text-anchor":"end",fill:"#6e8087","font-size":11,"font-family":"Georgia,serif"});
+      lab.textContent="EGP "+fmtM(yv);
+      svg.appendChild(lab);
+    }
+    // x labels
+    [[0,"Now"],[5,"6 mo"],[11,"1 yr"],[17,"18 mo"],[23,"2 yr"]].forEach(function(t){
+      var x=X(t[0]);
+      var lab=el("text",{x:x,y:H-padB+22,"text-anchor":"middle",fill:"#9cb0b7","font-size":11});
+      lab.textContent=t[1]; svg.appendChild(lab);
+    });
+
+    // gap area (between without and with)
+    var d="M "+X(0)+" "+Y(withoutArr[0]);
+    for(var i=1;i<M;i++) d+=" L "+X(i)+" "+Y(withoutArr[i]);
+    for(var j=M-1;j>=0;j--) d+=" L "+X(j)+" "+Y(withArr[j]);
+    d+=" Z";
+    svg.appendChild(el("path",{d:d,fill:"rgba(221,162,58,.16)"}));
+
+    function poly(arr,color,w){
+      var p="";
+      for(var i=0;i<M;i++){ p+=(i?" L ":"M ")+X(i)+" "+Y(arr[i]); }
+      svg.appendChild(el("path",{d:p,fill:"none",stroke:color,"stroke-width":w,"stroke-linejoin":"round","stroke-linecap":"round"}));
+    }
+    poly(withoutArr,"#7d949c",2.5);
+    poly(withArr,"#DDA23A",3.5);
+    // end dots
+    svg.appendChild(el("circle",{cx:X(M-1),cy:Y(withArr[M-1]),r:5,fill:"#DDA23A"}));
+    svg.appendChild(el("circle",{cx:X(M-1),cy:Y(withoutArr[M-1]),r:4,fill:"#7d949c"}));
+
+    // gap callout at 24 mo
+    var gap=withArr[M-1]-withoutArr[M-1];
+    var gy=(Y(withArr[M-1])+Y(withoutArr[M-1]))/2;
+    var cx=X(M-1)-6;
+    var t1=el("text",{x:cx,y:gy-4,"text-anchor":"end",fill:"#DDA23A","font-size":13,"font-weight":"700","font-family":"Georgia,serif"});
+    t1.textContent="EGP "+fmtM(gap);
+    svg.appendChild(t1);
+    var t2=el("text",{x:cx,y:gy+12,"text-anchor":"end",fill:"#9cb0b7","font-size":10.5});
+    t2.textContent="captured by month 24";
+    svg.appendChild(t2);
+  }
+
+  ids.forEach(function(id){ $(id).addEventListener("input",calc); });
+  $("cost").addEventListener("input",calc);
+  calc();
+})();
+</script>
+</body>
+</html>
